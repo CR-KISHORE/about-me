@@ -56,7 +56,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgroun
 @media (max-width:900px){.wrap{grid-template-columns:1fr;padding-top:16px}}
 
 /* sidebar */
-.avatar{width:min(296px,70vw);aspect-ratio:1;border-radius:50%;border:1px solid var(--border);
+.avatar{width:min(296px,70vw);aspect-ratio:1;object-fit:cover;display:block;border-radius:50%;border:1px solid var(--border);
   background:
     radial-gradient(circle at 30% 25%, rgba(63,185,80,.22), transparent 55%),
     repeating-linear-gradient(90deg,var(--border-soft) 0 1px,transparent 1px 22px),
@@ -112,11 +112,6 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--border-soft);padd
 .metric{font-family:var(--mono);color:var(--text)}
 
 /* skills */
-.lang-bar{display:flex;height:9px;border-radius:6px;overflow:hidden;margin-bottom:14px}
-.lang-bar span{height:100%}
-.lang-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));font-size:13px}
-.lang-list li{display:flex;align-items:center;gap:7px}
-.lang-list em{color:var(--muted);font-style:normal;font-family:var(--mono);font-size:12px;margin-left:auto}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
 .chip{border:1px solid var(--border);background:var(--panel-2);border-radius:20px;padding:3px 11px;font:500 12px/1.6 var(--mono);color:var(--text)}
 
@@ -148,7 +143,8 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 <div class="wrap">
 
   <aside>
-    <div class="avatar">CR</div>
+    <img class="avatar" id="photo" src="profile.jpg" alt="C R Kishore Kumar">
+    <div class="avatar" id="photo-fallback" hidden>CR</div>
     <h1 class="name">C R Kishore Kumar</h1>
     <p class="handle">crkishore</p>
     <p class="bio">Computer Vision &amp; Edge AI engineer. I ship real-time video analytics that run 24/7 on NVIDIA Jetson boards at toll plazas and highways.</p>
@@ -225,19 +221,20 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 
             <article class="repo">
               <div class="repo-top"><span class="repo-name">atms23-suite</span><span class="tag">R&amp;D</span></div>
-              <p>Advanced Traffic Management System on Jetson AGX Orin. VIDES flags missing helmets, missing seatbelts, triple riding and wrong-lane driving; VASD measures speed by virtual line crossing; TMCS watches two PTZ cameras for stalled vehicles.</p>
+              <p>Advanced Traffic Management System on Jetson AGX Orin. VIDES flags missing helmets, missing seatbelts, triple riding and wrong-lane driving; VASD measures vehicle speed by virtual line crossing and tracking; TMCS runs continuous monitoring and detects stationary or stalled vehicles.</p>
               <div class="repo-foot">
                 <span><i class="dot" style="background:#bc8cff"></i>DeepStream · TensorRT · ONNX</span>
-                <span><b class="metric">5</b> cameras</span>
+                <span><b class="metric">3</b> modules</span>
               </div>
             </article>
 
+
             <article class="repo">
-              <div class="repo-top"><span class="repo-name">anpr-ocr-stack</span><span class="tag">Internal</span></div>
-              <p>Plate recognition stack built around PaddleOCR and PARSeq inside DeepStream, with preprocessing and camera parameter tuning for night glare, oblique angles and high-speed traffic. Shared across MLFF and ATMS deployments.</p>
+              <div class="repo-top"><span class="repo-name">vides</span><span class="tag">Production</span></div>
+              <p>Video Incident Detection System: real-time enforcement analytics flagging helmet and no-helmet riders, seatbelt and no-seatbelt drivers, triple riding and wrong-lane driving, with vision-based speed detection by virtual line crossing and object tracking.</p>
               <div class="repo-foot">
-                <span><i class="dot" style="background:#d29922"></i>PaddleOCR · PARSeq · OpenCV</span>
-                <span><b class="metric">24/7</b> uptime</span>
+                <span><i class="dot" style="background:#e3734d"></i>YOLOv8 · DeepStream · TensorRT</span>
+                <span><b class="metric">6</b> violation types</span>
               </div>
             </article>
 
@@ -277,24 +274,10 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 
     <!-- Skills -->
     <section class="card" id="skills">
-      <div class="card-head"><b>Skills</b> <span style="color:var(--muted)">— where the work actually goes</span></div>
+      <div class="card-head"><b>Skills</b></div>
       <div class="card-body">
-        <div class="lang-bar">
-          <span style="background:#3572A5;width:46%"></span>
-          <span style="background:#3fb950;width:22%"></span>
-          <span style="background:#bc8cff;width:14%"></span>
-          <span style="background:#d29922;width:10%"></span>
-          <span style="background:#e3734d;width:8%"></span>
-        </div>
-        <ul class="lang-list">
-          <li><i class="dot" style="background:#3572A5"></i>Python <em>46%</em></li>
-          <li><i class="dot" style="background:#3fb950"></i>CUDA / TensorRT <em>22%</em></li>
-          <li><i class="dot" style="background:#bc8cff"></i>DeepStream / GStreamer <em>14%</em></li>
-          <li><i class="dot" style="background:#d29922"></i>SQL <em>10%</em></li>
-          <li><i class="dot" style="background:#e3734d"></i>JS / PHP <em>8%</em></li>
-        </ul>
 
-        <h2 class="sec" style="margin-top:26px">Deep learning</h2>
+        <h2 class="sec">Deep learning</h2>
         <div class="chips"><span class="chip">PyTorch</span><span class="chip">YOLO / YOLOv8</span><span class="chip">OpenCV</span><span class="chip">PaddleOCR</span><span class="chip">PARSeq</span><span class="chip">Dataset preparation</span><span class="chip">Model training</span></div>
 
         <h2 class="sec" style="margin-top:22px">Edge &amp; deployment</h2>
@@ -355,6 +338,14 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
     var next = root.getAttribute('data-theme')==='light' ? 'dark' : 'light';
     root.setAttribute('data-theme',next); sync();
     try{ localStorage.setItem('theme',next); }catch(e){}
+  });
+})();
+
+// photo fallback
+(function(){
+  var img=document.getElementById('photo');
+  img.addEventListener('error',function(){
+    img.hidden=true; document.getElementById('photo-fallback').hidden=false;
   });
 })();
 
