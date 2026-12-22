@@ -144,8 +144,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 <div class="wrap">
 
   <aside>
-    <img class="avatar" id="photo" src="https://drive.google.com/thumbnail?id=1NOWhCz6Hh82TlgTwxQ-Laps-8ntZOT4N&amp;sz=w800" alt="C R Kishore Kumar" hidden>
-    <div class="avatar" id="photo-fallback">CR</div>
+    <img class="avatar" id="photo" src="https://drive.google.com/thumbnail?id=1NOWhCz6Hh82TlgTwxQ-Laps-8ntZOT4N&amp;sz=w800" alt="C R Kishore Kumar" onerror="this.style.display='none'">
     <h1 class="name">C R Kishore Kumar</h1>
     <p class="handle">crkishore</p>
     <p class="bio">Computer Vision &amp; Edge AI engineer. I ship real-time video analytics that run 24/7 on NVIDIA Jetson boards at toll plazas and highways.</p>
@@ -207,13 +206,13 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
               <p>Barrier-free tolling at Aniyari toll plaza: ATCC + ANPR reads matched against FASTag RFID transactions to validate vehicles and flag mismatches. Single-camera edge analytics with a FastAPI cloud dashboard for transactions, review and kit health.</p>
               <div class="repo-foot">
                 <span><i class="dot" style="background:#3572A5"></i>YOLOv8 · PARSeq · DeepStream</span>
-                <span><b class="metric">95%</b> ATCC</span><span><b class="metric">80%</b> ANPR</span>
+                <span><b class="metric">95%</b> counting</span><span><b class="metric">85%</b> classification</span>
               </div>
             </article>
 
             <article class="repo">
               <div class="repo-top"><span class="repo-name">movable-atcc</span><span class="tag">Production</span></div>
-              <p>Portable, self-contained Jetson Orin Nano unit for rapid traffic surveys at temporary or remote sites, deployed in production at Rajkot Vadinar toll plaza. Live counts, HLS streaming, classification reports and historical analytics in the cloud.</p>
+              <p>Production ATCC at the Rajkot Vadinar (RVTL) toll plaza on the Gujarat corridor, running real-time vehicle counting and multi-class classification on a single camera. Packaged as Movable ATCC — a portable, self-contained Jetson Orin Nano unit that can be dropped at temporary or remote sites for rapid traffic surveys. Feeds the cloud dashboard with live counts, HLS streaming, classification reports and historical analytics, with ongoing on-site support.</p>
               <div class="repo-foot">
                 <span><i class="dot" style="background:#3fb950"></i>YOLO · FastAPI · PostgreSQL</span>
                 <span><b class="metric">95%</b> accuracy</span>
@@ -231,7 +230,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 
 
             <article class="repo">
-              <div class="repo-top"><span class="repo-name">vides</span><span class="tag">Production</span></div>
+              <div class="repo-top"><span class="repo-name">vides</span><span class="tag">R&amp;D</span></div>
               <p>Video Incident Detection System: real-time enforcement analytics flagging helmet and no-helmet riders, seatbelt and no-seatbelt drivers, triple riding and wrong-lane driving, with vision-based speed detection by virtual line crossing and object tracking.</p>
               <div class="repo-foot">
                 <span><i class="dot" style="background:#e3734d"></i>YOLOv8 · DeepStream · TensorRT</span>
@@ -340,14 +339,6 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
     root.setAttribute('data-theme',next); sync();
     try{ localStorage.setItem('theme',next); }catch(e){}
   });
-})();
-
-// show photo only if it actually loads
-(function(){
-  var img=document.getElementById('photo'), fb=document.getElementById('photo-fallback');
-  function show(){ img.hidden=false; fb.hidden=true; }
-  if(img.complete && img.naturalWidth>0) show();
-  img.addEventListener('load',show);
 })();
 
 // tab highlight
