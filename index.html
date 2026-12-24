@@ -65,7 +65,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgroun
     var(--panel-2);
   display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:clamp(38px,9vw,64px);letter-spacing:-.03em}
 .name{font-size:26px;font-weight:600;line-height:1.25;margin:16px 0 0}
-.handle{font-size:20px;font-weight:300;color:var(--muted);font-family:var(--mono);margin:0 0 12px}
+.handle{font-size:14px;font-weight:500;color:var(--muted);font-family:var(--mono);margin:2px 0 12px;line-height:1.45}
 .bio{color:var(--text);margin:0 0 16px}
 .btn{display:block;width:100%;text-align:center;background:var(--green-btn);color:#fff;border:1px solid rgba(255,255,255,.08);
   border-radius:var(--radius);padding:9px;font-weight:600;font-size:13px}
@@ -80,13 +80,14 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgroun
 /* tabs */
 nav.tabs{border-bottom:1px solid var(--border);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:20px}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs a{display:flex;align-items:center;gap:7px;padding:8px 12px;color:var(--text);font-size:14px;white-space:nowrap;
+nav.tabs a{cursor:pointer;display:flex;align-items:center;gap:7px;padding:8px 12px;color:var(--text);font-size:14px;white-space:nowrap;
   border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:6px 6px 0 0}
 nav.tabs a:hover{background:var(--border-soft);text-decoration:none}
 nav.tabs a.on{font-weight:600;border-bottom-color:var(--orange)}
 .pill{background:var(--border-soft);color:var(--muted);border-radius:20px;padding:0 7px;font:500 11px/18px var(--mono)}
 
 /* cards */
+.panel[hidden]{display:none!important}
 .card{border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);margin-bottom:20px;overflow:hidden}
 .card-head{background:var(--panel-2);border-bottom:1px solid var(--border);padding:10px 16px;font-size:13px;color:var(--muted);
   display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -146,7 +147,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
   <aside>
     <img class="avatar" id="photo" src="https://drive.google.com/thumbnail?id=1NOWhCz6Hh82TlgTwxQ-Laps-8ntZOT4N&amp;sz=w800" alt="C R Kishore Kumar" onerror="this.style.display='none'">
     <h1 class="name">C R Kishore Kumar</h1>
-    <p class="handle">crkishore</p>
+    <p class="handle">Computer Vision · Edge AI · Python Engineer</p>
     <p class="bio">Computer Vision &amp; Edge AI engineer. I ship real-time video analytics that run 24/7 on NVIDIA Jetson boards at toll plazas and highways.</p>
     <a class="btn" href="mailto:crkishore22@gmail.com">Get in touch</a>
     <a class="btn sec" href="https://drive.google.com/uc?export=download&amp;id=1h2rRfReLPs4G-g0wYuo6f_28ibJy1VeD" target="_blank" rel="noopener">Download résumé</a>
@@ -171,13 +172,13 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
     </nav>
 
     <!-- README -->
-    <section class="card" id="overview">
+    <section class="card panel" id="overview">
       <div class="card-head">
         <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.5h5a2.5 2.5 0 0 1 1 .2V14a2.5 2.5 0 0 0-1-.2H2V1.5Zm12 0H9a2.5 2.5 0 0 0-1 .2V14a2.5 2.5 0 0 1 1-.2h5V1.5Z"/></svg>
         <b>README.md</b>
       </div>
       <div class="card-body readme">
-        <h2 class="sec">Hi, I'm Kishore 👋</h2>
+        <h2 class="sec">Hi, I'm C R Kishore Kumar 👋</h2>
         <p>I build production computer vision for Intelligent Transportation Systems — the kind that has to keep working at 3 a.m. in the rain, on a fanless box bolted to a pole. Three-plus years turning YOLO checkpoints into TensorRT engines and DeepStream pipelines that classify, read plates and count vehicles in real time.</p>
         <h2 class="sec" style="margin-top:22px">What I work on</h2>
         <ul>
@@ -193,7 +194,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
     </section>
 
     <!-- Projects -->
-    <section id="projects">
+    <section class="panel" id="projects">
       <div class="card-head" style="border:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;margin-bottom:-1px">
         <b>Pinned</b>
       </div>
@@ -244,7 +245,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
     </section>
 
     <!-- Experience -->
-    <section class="card" id="experience">
+    <section class="card panel" id="experience">
       <div class="card-head"><b>Experience</b></div>
       <div class="card-body">
         <ul class="tl">
@@ -273,7 +274,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
     </section>
 
     <!-- Skills -->
-    <section class="card" id="skills">
+    <section class="card panel" id="skills">
       <div class="card-head"><b>Skills</b></div>
       <div class="card-body">
 
@@ -292,7 +293,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
     </section>
 
     <!-- Education -->
-    <section class="card" id="education">
+    <section class="card panel" id="education">
       <div class="card-head"><b>Education</b></div>
       <div class="card-body">
         <ul class="tl">
@@ -311,7 +312,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
     </section>
 
     <!-- Contact -->
-    <section class="card" id="contact">
+    <section class="card panel" id="contact">
       <div class="card-head"><b>Contact</b></div>
       <div class="card-body">
         <p>Open to computer vision, edge AI and Python engineering work — especially anything that has to survive outside a data centre.</p>
@@ -341,17 +342,29 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
   });
 })();
 
-// tab highlight
+// tabs — show one panel at a time, no scrolling
 (function(){
   var links=[].slice.call(document.querySelectorAll('nav.tabs a'));
-  var secs=links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting) return;
-      links.forEach(function(a,i){ a.classList.toggle('on', secs[i]===e.target); });
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  function show(id,push){
+    panels.forEach(function(p){ p.hidden = (p.id!==id); });
+    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+id); });
+    if(push && history.replaceState) history.replaceState(null,'','#'+id);
+  }
+  links.forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      show(a.getAttribute('href').slice(1),true);
+      window.scrollTo({top:0,behavior:'smooth'});
     });
-  },{rootMargin:'-20% 0px -70% 0px'});
-  secs.forEach(function(s){ if(s) io.observe(s); });
+  });
+  var start=(location.hash||'#overview').slice(1);
+  if(!document.getElementById(start)) start='overview';
+  show(start,false);
+  window.addEventListener('hashchange',function(){
+    var id=(location.hash||'#overview').slice(1);
+    if(document.getElementById(id)) show(id,false);
+  });
 })();
 </script>
 </body>
