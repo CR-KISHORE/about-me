@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>C R Kishore Kumar — Computer Vision / Edge AI Engineer</title>
-<meta name="description" content="C R Kishore Kumar — Computer Vision, Edge AI and Python engineer. NVIDIA Jetson, DeepStream, TensorRT, YOLO, ANPR/ATCC, FastAPI.">
-<meta name="claude:search" content="Personal portfolio page for C R Kishore Kumar, a computer vision and edge AI engineer in Madurai, India. Laid out like a GitHub profile: sidebar with avatar and contact links, a README card, pinned project repo cards, experience and education timelines, and skills. Also known as the Kishore portfolio site or index.html.">
+<meta name="description" content="C R Kishore Kumar — Computer Vision, Edge AI and Python engineer. NVIDIA Jetson, DeepStream, TensorRT, YOLO, ANPR/ATCC, MLFF, VIDES, FastAPI.">
+<meta name="claude:search" content="Personal portfolio page for C R Kishore Kumar, a computer vision and edge AI engineer in Madurai, India. Laid out like a GitHub profile: sidebar with photo and contact links, a README card, a 65-second project video with chapter buttons, four pinned project cards, experience and education timelines, and skills. Also known as the Kishore portfolio site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,10 +54,10 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgroun
 
 /* layout */
 .wrap{max-width:1280px;margin:0 auto;padding:24px 16px 72px;display:grid;gap:24px;grid-template-columns:296px minmax(0,1fr)}
-@media (max-width:900px){.wrap{grid-template-columns:1fr;padding-top:16px}}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);padding-top:16px}}
 
 /* sidebar */
-.avatar{width:min(296px,70vw);aspect-ratio:1;object-fit:cover;object-position:50% 22%;display:block;background:var(--panel-2);border-radius:50%;border:1px solid var(--border);
+.avatar{width:min(296px,70vw);aspect-ratio:1;object-fit:cover;object-position:50% 50%;display:block;background:var(--panel-2);border-radius:50%;border:1px solid var(--border);
   background:
     radial-gradient(circle at 30% 25%, rgba(63,185,80,.22), transparent 55%),
     repeating-linear-gradient(90deg,var(--border-soft) 0 1px,transparent 1px 22px),
@@ -103,7 +103,7 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--border-soft);padd
 .readme li::marker{color:var(--muted)}
 
 /* repo grid */
-.repos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.repos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .repo{border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:var(--panel);display:flex;flex-direction:column}
 .repo-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .repo-name{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--link)}
@@ -112,6 +112,18 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--border-soft);padd
 .repo-foot{display:flex;gap:16px;align-items:center;margin-top:14px;color:var(--muted);font-size:12px;flex-wrap:wrap}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:-2px}
 .metric{font-family:var(--mono);color:var(--text)}
+
+/* project video */
+.reel video{display:block;width:100%;aspect-ratio:16/9;background:#0d1117}
+.chap{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+.chap button,.play{background:var(--panel-2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius);padding:6px 12px;min-height:34px;font:500 12.5px/1.5 var(--sans);cursor:pointer}
+.chap button:hover,.play:hover{border-color:var(--muted)}
+.chap button.on{border-color:var(--orange)}
+.repo-act{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:12.5px}
+.repo ul{margin:0 0 4px;padding-left:18px;color:var(--muted);font-size:12.8px}
+.repo ul li{margin-bottom:4px}
+.repo p{flex:none}.repo-foot{margin-top:auto;padding-top:14px}
+@media (max-width:900px){.chap button,.play{min-height:44px}}
 
 /* skills */
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
@@ -135,8 +147,8 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--border-soft);padd
   aside{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"pic id" "bio bio" "cta cta" "meta meta";
     gap:0 14px;align-items:center}
   .avatar{grid-area:pic;width:96px}
-  .name{grid-area:id;align-self:end;margin:0;font-size:21px}
-  .handle{grid-area:id;align-self:start;margin:2px 0 0;font-size:12.5px}
+  .name{grid-area:id;align-self:start;margin:0;font-size:21px}
+  .handle{grid-area:id;align-self:end;margin:0;font-size:12.5px}
   aside .name{padding-top:2px}
   .bio{grid-area:bio;margin:14px 0 14px;font-size:13.5px}
   .cta{grid-area:cta;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -176,7 +188,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 <div class="wrap">
 
   <aside>
-    <img class="avatar" id="photo" src="https://drive.google.com/thumbnail?id=1NOWhCz6Hh82TlgTwxQ-Laps-8ntZOT4N&amp;sz=w800" alt="C R Kishore Kumar" onerror="this.style.display='none'">
+    <img class="avatar" id="photo" src="photo.jpg" alt="C R Kishore Kumar" onerror="this.style.display='none'">
     <h1 class="name">C R Kishore Kumar</h1>
     <p class="handle">Computer Vision · Edge AI · Python Engineer</p>
     <p class="bio">Computer Vision and Edge AI Engineer building real-time video analytics for toll plazas and highways, deployed on NVIDIA Jetson devices.</p>
@@ -213,12 +225,15 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
       <div class="card-body readme">
         <h2 class="sec">Hi, I'm C R Kishore Kumar 👋</h2>
         <p>Computer Vision and Edge AI Engineer with 3+ years of experience building and deploying production AI for Intelligent Transportation Systems and real-time video analytics. I train custom YOLO models, optimise them with ONNX and TensorRT for low-latency inference on NVIDIA Jetson devices, and build DeepStream pipelines for vehicle detection, classification, counting and automatic number plate recognition, backed by FastAPI cloud dashboards.</p>
+        <p>My work runs across the COS AI traffic range: portable traffic counting (Sesha), number plate and FASTag matching for barrier-free tolling, and the incident, speed and PTZ monitoring modules of the ATMS 2023 highway control room.</p>
+        <p><a href="#projects" data-watch="0">Watch the 65-second project video</a></p>
         <h2 class="sec" style="margin-top:22px">What I work on</h2>
         <ul>
           <li><b>Edge inference</b> — PyTorch → ONNX → TensorRT (FP32 / FP16 / INT8) on Jetson Orin NX, Orin Nano and AGX Orin.</li>
           <li><b>DeepStream pipelines</b> — multi-camera RTSP ingest, tracking, lane-based counting, custom event analytics.</li>
           <li><b>ANPR &amp; OCR</b> — PaddleOCR and PARSeq tuned for Indian plates across lighting, angle and motion blur.</li>
-          <li><b>ATCC &amp; MLFF</b> — vehicle classification matched against FASTag RFID transactions for barrier-free tolling.</li>
+          <li><b>ATCC &amp; MLFF</b> — vehicle class and number plate matched against FASTag RFID transactions for barrier-free tolling.</li>
+          <li><b>ATMS 2023 modules</b> — VIDES incident and violation detection, VSDS speed detection, TMCS monitoring on PTZ cameras.</li>
           <li><b>Backends</b> — FastAPI + PostgreSQL dashboards, RTSP/HLS live streaming, cloud sync and on-demand clip retrieval.</li>
           <li><b>Operations</b> — systemd, cron, GPU and memory tuning, kit health monitoring on 24/7 deployments.</li>
         </ul>
@@ -228,6 +243,11 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 
     <!-- Projects -->
     <section class="panel" id="projects">
+      <div class="card reel" id="reel">
+        <div class="card-head"><b>Project video</b> 1 min 5 s, no sound</div>
+        <video id="film" src="project-reel.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="Project video: silent walkthrough with on-screen text"></video>
+        <div class="chap"><button type="button" data-watch="0">Intro</button><button type="button" data-watch="4.5">Pipeline</button><button type="button" data-watch="12.5">MLFF</button><button type="button" data-watch="24.5">Movable ATCC</button><button type="button" data-watch="35.5">ATMS</button><button type="button" data-watch="48.5">VIDES</button></div>
+      </div>
       <div class="card-head" style="border:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;margin-bottom:-1px">
         <b>Pinned</b>
       </div>
@@ -237,39 +257,46 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 
             <article class="repo">
               <div class="repo-top"><span class="repo-name">movable-mlff</span><span class="tag">Proof of concept</span></div>
-              <p>Barrier-free tolling at Aniyari toll plaza: ATCC + ANPR reads matched against FASTag RFID transactions to validate vehicles and flag mismatches. Single-camera edge analytics with a FastAPI cloud dashboard for transactions, review and kit health.</p>
+              <p>Barrier-free tolling at Aniyari toll plaza, delivered as a 3-month proof of concept.</p>
+              <ul><li>Matches vehicle class and number plate with the FASTag RFID read for each vehicle</li><li>Flags mismatched and unmatched tags for review</li><li>Single-camera analytics on Jetson Orin NX, with a FastAPI dashboard for transactions, review and kit health</li></ul>
               <div class="repo-foot">
                 <span><i class="dot" style="background:#3572A5"></i>YOLOv8 · PARSeq · DeepStream</span>
                 <span><b class="metric">95%</b> counting</span><span><b class="metric">85%</b> classification</span>
               </div>
+              <div class="repo-act"><button class="play" type="button" data-watch="12.5">Watch in video</button></div>
             </article>
 
             <article class="repo">
               <div class="repo-top"><span class="repo-name">movable-atcc</span><span class="tag">Production</span></div>
-              <p>Production ATCC at the Rajkot Vadinar (RVTL) toll plaza on the Gujarat corridor, running real-time vehicle counting and multi-class classification on a single camera. Packaged as Movable ATCC — a portable, self-contained Jetson Orin Nano unit that can be dropped at temporary or remote sites for rapid traffic surveys. Feeds the cloud dashboard with live counts, HLS streaming, classification reports and historical analytics, with ongoing on-site support.</p>
+              <p>Vehicle counting and classification at the Rajkot Vadinar (RVTL) toll plaza, from a single camera. COS AI offers it today as Sesha.</p>
+              <ul><li>Portable, self-contained Jetson Orin Nano kit for temporary or remote survey sites</li><li>Covers 13+ vehicle classes, from two-wheelers to multi-axle trucks</li><li>Cloud dashboard with live counts, HLS streaming, class reports and history</li></ul>
               <div class="repo-foot">
                 <span><i class="dot" style="background:#3fb950"></i>YOLO · FastAPI · PostgreSQL</span>
                 <span><b class="metric">95%</b> accuracy</span>
               </div>
+              <div class="repo-act"><button class="play" type="button" data-watch="24.5">Watch in video</button><a href="https://www.youtube.com/watch?v=4VNw0iq-T90" target="_blank" rel="noopener" title="ATCC with ANPR dashboard">COS AI demo on YouTube</a></div>
             </article>
 
             <article class="repo">
               <div class="repo-top"><span class="repo-name">atms23-suite</span><span class="tag">R&amp;D</span></div>
-              <p>Advanced Traffic Management System on Jetson AGX Orin. VIDES flags missing helmets, missing seatbelts, triple riding and wrong-lane driving; VASD measures vehicle speed by virtual line crossing and tracking; TMCS runs continuous monitoring and detects stationary or stalled vehicles.</p>
+              <p>Advanced Traffic Management System for highway control rooms, built around the ATMS 2023 modules.</p>
+              <ul><li>One dashboard for multi-camera vehicle reports, events and on-demand video clips</li><li>Brings VIDES, VSDS and TMCS analytics together with roadside message signs</li><li>Analytics run on Jetson AGX Orin</li></ul>
               <div class="repo-foot">
                 <span><i class="dot" style="background:#bc8cff"></i>DeepStream · TensorRT · ONNX</span>
                 <span><b class="metric">3</b> modules</span>
               </div>
+              <div class="repo-act"><button class="play" type="button" data-watch="35.5">Watch in video</button></div>
             </article>
-
 
             <article class="repo">
               <div class="repo-top"><span class="repo-name">vides</span><span class="tag">R&amp;D</span></div>
-              <p>Video Incident Detection System: real-time enforcement analytics flagging helmet and no-helmet riders, seatbelt and no-seatbelt drivers, triple riding and wrong-lane driving, with vision-based speed detection by virtual line crossing and object tracking.</p>
+              <p>Video Incident Detection and Enforcement System, now offered by COS AI as Sesha Safe.</p>
+              <ul><li>Flags missing helmets, missing seatbelts, triple riding and wrong-lane driving</li><li>Runs in real time on two cameras</li><li>Keeps the class, time and image evidence for every event</li></ul>
               <div class="repo-foot">
                 <span><i class="dot" style="background:#e3734d"></i>YOLOv8 · DeepStream · TensorRT</span>
-                <span><b class="metric">6</b> violation types</span>
+                <span><b class="metric">4</b> violation types</span>
               </div>
+              <div class="repo-act"><button class="play" type="button" data-watch="48.5">Watch in video</button><a href="https://www.youtube.com/watch?v=p2OC5bcLfLQ" target="_blank" rel="noopener" title="Helmet, seatbelt and triple riding">COS AI demo on YouTube</a></div>
             </article>
 
           </div>
@@ -286,7 +313,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
             <span class="when">Apr 2023 — Present</span>
             <h3>Computer Vision / Edge AI Engineer · <span class="org">COS AI</span>, Madurai</h3>
             <ul>
-              <li>Designed and shipped production AI for ITS: ATCC, ANPR, MLFF, ATMS, VIDES, VSDS and VMS.</li>
+              <li>Designed and shipped production AI for ITS: ATCC, ANPR, MLFF, ATMS, VIDES, VSDS, TMCS and VMS.</li>
               <li>Built GPU-accelerated DeepStream pipelines for single- and multi-camera RTSP analytics with YOLO detection, multi-object tracking, lane-based counting and FASTag RFID integration.</li>
               <li>Trained and fine-tuned custom YOLO models, then converted PyTorch → ONNX → TensorRT (FP32/FP16/INT8) for low-latency edge inference.</li>
               <li>Engineered ANPR with PaddleOCR and PARSeq, tuning preprocessing and camera parameters for varying light, angle and traffic.</li>
@@ -315,13 +342,16 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
         <div class="chips"><span class="chip">PyTorch</span><span class="chip">YOLO / YOLOv8</span><span class="chip">OpenCV</span><span class="chip">PaddleOCR</span><span class="chip">PARSeq</span><span class="chip">Dataset preparation</span><span class="chip">Model training</span></div>
 
         <h2 class="sec" style="margin-top:22px">Edge &amp; deployment</h2>
-        <div class="chips"><span class="chip">NVIDIA Jetson</span><span class="chip">DeepStream SDK</span><span class="chip">TensorRT</span><span class="chip">ONNX</span><span class="chip">CUDA</span><span class="chip">INT8 calibration</span><span class="chip">Docker</span><span class="chip">systemd / cron</span></div>
+        <div class="chips"><span class="chip">Jetson Orin Nano / NX / AGX</span><span class="chip">DeepStream SDK</span><span class="chip">TensorRT</span><span class="chip">ONNX</span><span class="chip">CUDA</span><span class="chip">INT8 calibration</span><span class="chip">Docker</span><span class="chip">systemd / cron</span></div>
 
         <h2 class="sec" style="margin-top:22px">Streaming &amp; backend</h2>
         <div class="chips"><span class="chip">GStreamer</span><span class="chip">FFmpeg</span><span class="chip">RTSP</span><span class="chip">HLS</span><span class="chip">WebRTC</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">Git</span></div>
 
+        <h2 class="sec" style="margin-top:22px">Languages</h2>
+        <div class="chips"><span class="chip">Python</span><span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span></div>
+
         <h2 class="sec" style="margin-top:22px">Domain</h2>
-        <div class="chips"><span class="chip">ATCC</span><span class="chip">ANPR</span><span class="chip">MLFF</span><span class="chip">ATMS</span><span class="chip">FASTag RFID</span><span class="chip">Object tracking</span></div>
+        <div class="chips"><span class="chip">ATCC</span><span class="chip">ANPR</span><span class="chip">MLFF</span><span class="chip">ATMS</span><span class="chip">VIDES</span><span class="chip">VSDS</span><span class="chip">TMCS</span><span class="chip">FASTag RFID</span><span class="chip">Object tracking</span></div>
       </div>
     </section>
 
@@ -381,6 +411,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
   var panels=[].slice.call(document.querySelectorAll('.panel'));
   function show(id,push){
     panels.forEach(function(p){ p.hidden = (p.id!==id); });
+    if(id!=='projects') document.getElementById('film').pause();
     links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+id); });
     if(push && history.replaceState) history.replaceState(null,'','#'+id);
   }
@@ -390,6 +421,23 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
       show(a.getAttribute('href').slice(1),true);
       window.scrollTo({top:0,behavior:'smooth'});
     });
+  });
+  // project video: chapter buttons and "Watch in video"
+  var film=document.getElementById('film');
+  var marks=[].slice.call(document.querySelectorAll('.chap button'));
+  document.querySelectorAll('[data-watch]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      show('projects',true);
+      window.scrollTo({top:0,behavior:'smooth'});
+      film.currentTime=+b.dataset.watch+0.4;
+      var p=film.play(); if(p && p.catch) p.catch(function(){});
+    });
+  });
+  film.addEventListener('timeupdate',function(){
+    var cur=null;
+    marks.forEach(function(m){ if(film.currentTime>=+m.dataset.watch) cur=m; });
+    marks.forEach(function(m){ m.classList.toggle('on',m===cur); });
   });
   var start=(location.hash||'#overview').slice(1);
   if(!document.getElementById(start)) start='overview';
