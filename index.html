@@ -115,6 +115,7 @@ code{font-family:var(--mono);font-size:12.5px;background:var(--border-soft);padd
 
 /* project video */
 .reel video{display:block;width:100%;aspect-ratio:16/9;background:#0d1117}
+.reel iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#0d1117}
 .chap{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
 .chap button,.play{background:var(--panel-2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius);padding:6px 12px;min-height:34px;font:500 12.5px/1.5 var(--sans);cursor:pointer}
 .chap button:hover,.play:hover{border-color:var(--muted)}
@@ -188,7 +189,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 <div class="wrap">
 
   <aside>
-    <img class="avatar" id="photo" src="photo.jpg" alt="C R Kishore Kumar" onerror="this.style.display='none'">
+    <img class="avatar" id="photo" src="photo.jpg" alt="C R Kishore Kumar" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1v8we4y05kLQ_TKr3XIh3zAPrAKUDiOE0&amp;sz=w800'">
     <h1 class="name">C R Kishore Kumar</h1>
     <p class="handle">Computer Vision · Edge AI · Python Engineer</p>
     <p class="bio">Computer Vision and Edge AI Engineer building real-time video analytics for toll plazas and highways, deployed on NVIDIA Jetson devices.</p>
@@ -225,7 +226,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
       <div class="card-body readme">
         <h2 class="sec">Hi, I'm C R Kishore Kumar 👋</h2>
         <p>Computer Vision and Edge AI Engineer with 3+ years of experience building and deploying production AI for Intelligent Transportation Systems and real-time video analytics. I train custom YOLO models, optimise them with ONNX and TensorRT for low-latency inference on NVIDIA Jetson devices, and build DeepStream pipelines for vehicle detection, classification, counting and automatic number plate recognition, backed by FastAPI cloud dashboards.</p>
-        <p>My work runs across the COS AI traffic range: portable traffic counting (Sesha), number plate and FASTag matching for barrier-free tolling, and the incident, speed and PTZ monitoring modules of the ATMS 2023 highway control room.</p>
+        <p>My work runs across the COS AI traffic range: portable traffic counting (Sesha), number plate and FASTag matching for barrier-free tolling, and incident and violation detection for the ATMS 2023 highway control room.</p>
         <p><a href="#projects" data-watch="0">Watch the 65-second project video</a></p>
         <h2 class="sec" style="margin-top:22px">What I work on</h2>
         <ul>
@@ -233,7 +234,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
           <li><b>DeepStream pipelines</b> — multi-camera RTSP ingest, tracking, lane-based counting, custom event analytics.</li>
           <li><b>ANPR &amp; OCR</b> — PaddleOCR and PARSeq tuned for Indian plates across lighting, angle and motion blur.</li>
           <li><b>ATCC &amp; MLFF</b> — vehicle class and number plate matched against FASTag RFID transactions for barrier-free tolling.</li>
-          <li><b>ATMS 2023 modules</b> — VIDES incident and violation detection, VSDS speed detection, TMCS monitoring on PTZ cameras.</li>
+          <li><b>ATMS &amp; VIDES</b> — control-room dashboard for multi-camera reports, with real-time incident and violation detection.</li>
           <li><b>Backends</b> — FastAPI + PostgreSQL dashboards, RTSP/HLS live streaming, cloud sync and on-demand clip retrieval.</li>
           <li><b>Operations</b> — systemd, cron, GPU and memory tuning, kit health monitoring on 24/7 deployments.</li>
         </ul>
@@ -279,11 +280,11 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 
             <article class="repo">
               <div class="repo-top"><span class="repo-name">atms23-suite</span><span class="tag">R&amp;D</span></div>
-              <p>Advanced Traffic Management System for highway control rooms, built around the ATMS 2023 modules.</p>
-              <ul><li>One dashboard for multi-camera vehicle reports, events and on-demand video clips</li><li>Brings VIDES, VSDS and TMCS analytics together with roadside message signs</li><li>Analytics run on Jetson AGX Orin</li></ul>
+              <p>Advanced Traffic Management System for highway control rooms, built around the ATMS 2023 requirements.</p>
+              <ul><li>One dashboard for multi-camera vehicle reports, events and on-demand video clips</li><li>Brings VIDES incident detection together with roadside message signs</li><li>Analytics run on Jetson AGX Orin</li></ul>
               <div class="repo-foot">
                 <span><i class="dot" style="background:#bc8cff"></i>DeepStream · TensorRT · ONNX</span>
-                <span><b class="metric">3</b> modules</span>
+                
               </div>
               <div class="repo-act"><button class="play" type="button" data-watch="35.5">Watch in video</button></div>
             </article>
@@ -313,7 +314,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
             <span class="when">Apr 2023 — Present</span>
             <h3>Computer Vision / Edge AI Engineer · <span class="org">COS AI</span>, Madurai</h3>
             <ul>
-              <li>Designed and shipped production AI for ITS: ATCC, ANPR, MLFF, ATMS, VIDES, VSDS, TMCS and VMS.</li>
+              <li>Designed and shipped production AI for ITS: ATCC, ANPR, MLFF, ATMS, VIDES and VMS.</li>
               <li>Built GPU-accelerated DeepStream pipelines for single- and multi-camera RTSP analytics with YOLO detection, multi-object tracking, lane-based counting and FASTag RFID integration.</li>
               <li>Trained and fine-tuned custom YOLO models, then converted PyTorch → ONNX → TensorRT (FP32/FP16/INT8) for low-latency edge inference.</li>
               <li>Engineered ANPR with PaddleOCR and PARSeq, tuning preprocessing and camera parameters for varying light, angle and traffic.</li>
@@ -351,7 +352,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
         <div class="chips"><span class="chip">Python</span><span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span></div>
 
         <h2 class="sec" style="margin-top:22px">Domain</h2>
-        <div class="chips"><span class="chip">ATCC</span><span class="chip">ANPR</span><span class="chip">MLFF</span><span class="chip">ATMS</span><span class="chip">VIDES</span><span class="chip">VSDS</span><span class="chip">TMCS</span><span class="chip">FASTag RFID</span><span class="chip">Object tracking</span></div>
+        <div class="chips"><span class="chip">ATCC</span><span class="chip">ANPR</span><span class="chip">MLFF</span><span class="chip">ATMS</span><span class="chip">VIDES</span><span class="chip">FASTag RFID</span><span class="chip">Object tracking</span></div>
       </div>
     </section>
 
@@ -409,9 +410,10 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
 (function(){
   var links=[].slice.call(document.querySelectorAll('nav.tabs a'));
   var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var film=document.getElementById('film');
   function show(id,push){
     panels.forEach(function(p){ p.hidden = (p.id!==id); });
-    if(id!=='projects') document.getElementById('film').pause();
+    if(id!=='projects') film.pause();
     links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+id); });
     if(push && history.replaceState) history.replaceState(null,'','#'+id);
   }
@@ -423,7 +425,6 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
     });
   });
   // project video: chapter buttons and "Watch in video"
-  var film=document.getElementById('film');
   var marks=[].slice.call(document.querySelectorAll('.chap button'));
   document.querySelectorAll('[data-watch]').forEach(function(b){
     b.addEventListener('click',function(e){
@@ -434,6 +435,18 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;text
       var p=film.play(); if(p && p.catch) p.catch(function(){});
     });
   });
+  // project-reel.mp4 not next to this page: use the Google Drive player instead
+  function useDrive(){
+    if(!film.parentNode) return;
+    var f=document.createElement('iframe');
+    f.src='https://drive.google.com/file/d/1i6JpJMu-6f0mEU1k1nQ_zwUpaLZdSKmN/preview';
+    f.title='Project video'; f.allow='autoplay; fullscreen'; f.allowFullscreen=true;
+    film.parentNode.replaceChild(f,film);
+    document.querySelector('.chap').hidden=true;
+    document.querySelectorAll('.play').forEach(function(b){ b.textContent='Watch project video'; });
+  }
+  film.addEventListener('error',useDrive);
+  if(film.error) useDrive();
   film.addEventListener('timeupdate',function(){
     var cur=null;
     marks.forEach(function(m){ if(film.currentTime>=+m.dataset.watch) cur=m; });
